@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-gap: 10px;
+            grid-template-columns: auto auto auto auto;
+        }
+
+        .grid-item {
+            margin-top: 80px;
+            /* padding: 80px; */
+            border: 1px solid black;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 30px;
+            background-color: white;
+            height: 200px;
+            width: 200px;
+            /* display: flex; */
+            /* justify-content: center; */
+            /* align-items: center; */
+            /* overflow: hidden; */
+        }
+
+        .grid-item:hover {
+            background-color: lightgray;
+        }
+
+        .img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div class="grid-container">
+        <div class="grid-item"><img
+                src="https://tse2.mm.bing.net/th/id/OIP.B8u7c37kE5ZdM5ZCRm-4hwHaFF?pid=Api&P=0&h=180" class="img"></div>
+        <div class="grid-item">item</div>
+        <div class="grid-item">item</div>
+        <div class="grid-item">item</div>
+    </div> -->
+
+    <body>
+        <h1>JavaScript Events Demo</h1>
+        <!-- Mouse Event -->
+        <div id="mouseBox">Click Me</div>
+
+        <!-- Keyboard Event -->
+        <input type="text" id="keyInput" placeholder="Type something..." />
+        <!-- Form Event -->
+        <form id="myForm">
+            <input type="text" id="nameInput" placeholder="Enter your name" required />
+            <button type="submit">Submit</button>
+        </form>
+        <p id="output">Try interacting with the elements!</p>
+        <script>
+            document.getElementById("mouseBox").addEventListener("click", function () {
+                this.style.backgroundColor = "lightgreen";
+                document.getElementById("output").textContent = "Mouse Click Event Triggered!";
+            });
+            // Keyboard Event: keydown
+            document.getElementById("keyInput").addEventListener("keydown", function (event) {
+                document.getElementById("output").textContent = `Key pressed: ${event.key}`;
+            });
+            // Form Event: submit
+            // Form Event: submit
+            document.getElementById("myForm").addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevents page reload
+                const name = document.getElementById("nameInput").value;
+                document.getElementById("output").textContent = `Form submitted! Hello, ${name}.`;
+            });
+            window.addEventListener("resize", function () {
+                document.getElementById("output").textContent = "Window resized!";
+            });
+        </script>
+    </body>
+
+</html>
+
+
+<!-- <html>
+<head>
+	<style>
+		.grid-container {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 10px;
+		}
+		.grid-item {
+			background-color: #f0f0f0;
+			padding: 20px;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	<div class="grid-container">
+		<div class="grid-item">Column 1</div>
+		<div class="grid-item">Column 2</div>
+		<div class="grid-item">Column 3</div>
+	</div>
+</body>
+</html> -->

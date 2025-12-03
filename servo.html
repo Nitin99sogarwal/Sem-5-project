@@ -1,0 +1,87 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Gate Control</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f3f3f3;
+            padding-top: 50px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            margin: 20px;
+            font-size: 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            width: 200px;
+            transition: 0.3s;
+        }
+
+        .open-btn {
+            background: green;
+            color: white;
+        }
+
+        .open-btn:hover {
+            background: #00c600;
+        }
+
+        .close-btn {
+            background: red;
+            color: white;
+        }
+
+        .close-btn:hover {
+            background: #d40000;
+        }
+
+        #status {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Smart Gate Controller</h1>
+
+    <button class="btn open-btn" onclick="sendCmd(1)">OPEN GATE</button>
+    <button class="btn close-btn" onclick="sendCmd(0)">CLOSE GATE</button>
+
+    <p id="status">Status: Waiting...</p>
+
+    <script>
+        const ESP_IP = "http://192.168.1.39/gate?cmd=";
+
+        function sendCmd(cmd) {
+            document.getElementById("status").innerHTML = "Status: Sending...";
+
+            fetch(ESP_IP + cmd)
+                .then(res => {
+                    if (cmd == 1)
+                        document.getElementById("status").innerHTML = "Status: Gate OPENED";
+                    else
+                        document.getElementById("status").innerHTML = "Status: Gate CLOSED";
+                })
+                .catch(err => {
+                    document.getElementById("status").innerHTML = "Status: ESP Not Reachable!";
+                });
+        }
+    </script>
+
+</body>
+</html> -->
+
+
+
+
+
